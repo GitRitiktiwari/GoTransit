@@ -19,7 +19,7 @@ export const useScreenSize = () => {
       setScreenSize({
         width,
         isMobile: width < 768,
-        isDesktop: width >= 1024
+        isDesktop: width >= 768
       });
     };
 
@@ -60,8 +60,9 @@ function HomePage() {
         <nav className="flex-1 p-4">
           <ul className="space-y-2">
             <li>
-              <button className="w-full flex items-center space-x-3 px-4 py-3 text-left rounded-lg bg-blue-50 text-blue-700">
+              <button className="w-full flex items-center space-x-3 px-4 py-3 text-left rounded-lg bg-blue-50 text-blue-700" onClick={() => navigate('/')}>
                 <Home className="w-5 h-5" />
+
                 <span className="font-medium">Home</span>
               </button>
             </li>
@@ -171,8 +172,8 @@ function HomePage() {
                       </div>
                     </div>
 
-                    <button className="w-full bg-blue-500 text-white py-4 rounded-xl text-lg font-semibold hover:bg-blue-600">
-                      Find Routes
+                    <button onClick={() => navigate('/login')} className="w-full bg-blue-500 text-white py-4 rounded-xl text-lg font-semibold hover:bg-blue-600">
+                      Check
                     </button>
                   </div>
                 </div>
@@ -277,7 +278,7 @@ function HomePage() {
       </div>
 
       {/* Your existing TabNavigator */}
-      <TabNavigator />
+      <TabNavigator/>
     </div>
   );
 

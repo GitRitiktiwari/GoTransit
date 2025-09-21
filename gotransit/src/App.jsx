@@ -9,8 +9,8 @@ import CommuterSignup from './components/CommuterSignup';
 import DriverSignup from './components/DriverSignup';
 import Settings from './components/Settings';
 import TabNavigator from './components/TabNavigator';
-import ForWeb from './components/ForWeb';
 import { useScreenSize } from './Hooks/useScreenSize';
+import LiveTracker from './components/LiveTracker';
 
 
 function App() {
@@ -19,7 +19,7 @@ function App() {
     <Router>
       <div className="App min-h-screen pb-16 relative">
         
-        
+       
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/login" element={<GOTransitLogin />} />
@@ -27,10 +27,11 @@ function App() {
           <Route path="/driversignup" element={<DriverSignup/>} />
           <Route path='/settings' element=
           {<Settings/>} />
-        </Routes>
-     
-      </div>
-    </Router>
+          <Route path='/livetracker' element={<LiveTracker/>}/>
+
+          </Routes>
+          </div>
+             </Router>
   )
 
 }
